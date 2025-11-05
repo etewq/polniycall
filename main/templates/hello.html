@@ -1,0 +1,14 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello page</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <h1><a href="{% url 'home' %}">переход на home</a></h1>
+    <h2><a href="/admin">переход на admin</a></h2>
+    <img src="{% static 'main/hello.jpg' %}" alt="Hello Image">
+</body>
+</html>

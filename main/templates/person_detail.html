@@ -1,0 +1,13 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ person.name }}</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <h1>{{ person.name }}</h1>
+    <p>Возраст: {{ person.age }}</p>
+    <a href="{% url 'home' %}" class="add-button">Назад к списку</a>
+</body>
+</html>

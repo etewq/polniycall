@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список пользователей</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <a href="{% url 'logout' %}" class="add-button">Выйти</a>
+    <h1>Список пользователей:</h1>
+    <ul>
+        {% for person in people %}
+            <li>
+                {{ person.name }} — {{ person.age }} лет |
+                <a href="{% url 'person_detail' person.id %}">Подробнее</a> |
+                <a href="{% url 'edit_person' person.id %}">Редактировать</a> |
+                <a href="{% url 'delete_person' person.id %}">Удалить</a>
+            </li>
+        {% empty %}
+            <li>Нет пользователей в базе данных.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'add_person' %}" class="add-button">Добавить пользователя</a>
+</body>
+</html>

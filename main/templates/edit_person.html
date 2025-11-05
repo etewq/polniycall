@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактировать пользователя</title>
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+    <h1>Редактировать пользователя</h1>
+    <form method="POST">
+        {% csrf_token %}
+        Имя: <input type="text" name="name" value="{{ person.name }}"><br><br>
+        Возраст: <input type="number" name="age" value="{{ person.age }}"><br><br>
+        <button type="submit">Сохранить</button>
+    </form>
+    <a href="{% url 'home' %}" class="add-button">Назад к списку</a>
+</body>
+</html>
